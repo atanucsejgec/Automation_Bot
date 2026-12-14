@@ -1,58 +1,34 @@
+<p align="center">
+  <img src="docs/hero.svg" alt="AutoPilot on a Windows laptop: F6 starts recording and a voice says Recording started; the mouse path and clicks on a sample order form are recorded in red; F7 stops and saves 214 actions to recordings/order_form.json; then a blue cursor replays the same path in loops of 5 with a pause between loops; F8 aborts the replay" width="100%">
+</p>
 
 <div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=220&section=header&text=AutoPilot&fontSize=60&fontColor=fff&animation=twinkling&fontAlignY=38&desc=Record%20·%20Replay%20·%20Automate%20—%20Any%20Application&descAlignY=62&descColor=fff" />
-
-<br/>
-
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=6CF7FF&center=true&vCenter=true&width=700&lines=🖱️+Record+Mouse+%26+Keyboard+Actions;⌨️+Replay+with+Precise+Timing;🔁+Loop+Automation+with+Shuffle+%26+Jitter;📸+Screenshot+%26+Template+Matching;🔊+Text-to-Speech+Audio+Cues;🖥️+Works+with+Any+Desktop+Application)](https://git.io/typing-svg)
-
-<br/>
 
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://www.microsoft.com/windows)
 [![OpenCV](https://img.shields.io/badge/OpenCV-4.8+-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)](https://opencv.org/)
 [![pyautogui](https://img.shields.io/badge/pyautogui-0.9.54+-green?style=for-the-badge)](https://pyautogui.readthedocs.io/)
 [![pynput](https://img.shields.io/badge/pynput-1.7.6+-orange?style=for-the-badge)](https://pynput.readthedocs.io/)
-[![License](https://img.shields.io/badge/License-Personal%20%26%20Educational-blue?style=for-the-badge)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/atanucsejgec/Automation_Bot?style=for-the-badge&color=yellow)](https://github.com/atanucsejgec/Automation_Bot/stargazers)
-[![Issues](https://img.shields.io/github/issues/atanucsejgec/Automation_Bot?style=for-the-badge&color=red)](https://github.com/atanucsejgec/Automation_Bot/issues)
-[![Last Commit](https://img.shields.io/github/last-commit/atanucsejgec/Automation_Bot?style=for-the-badge&color=green)](https://github.com/atanucsejgec/Automation_Bot/commits)
 
-<br/>
+**AutoPilot: record your mouse and keyboard once, then replay it in loops with exact timing, in any Windows app: browsers, games, office tools**
 
-> 🤖 **AutoPilot** is a powerful desktop automation suite that records your mouse and keyboard actions, then replays them with precise timing. It works with **any** application — browsers, games, productivity tools, or any software running on your Windows desktop.
+<a href="#-setup"><img src="docs/get-started.svg" alt="Get started: set up AutoPilot" width="222"></a>
 
-<br/>
-
-[🚀 Quick Start](#-quick-start) • [✨ Features](#-features) • [🏗️ Architecture](#️-architecture) • [⚙️ Installation](#️-installation) • [📖 Usage Guide](#-usage-guide) • [🤝 Contributing](#-contributing)
+[🚀 Get Started](#-setup) • [📖 How to Use](#-how-to-use) • [🐛 Report Bug](https://github.com/atanucsejgec/Automation_Bot/issues/new) • [💡 Request Feature](https://github.com/atanucsejgec/Automation_Bot/issues/new)
 
 </div>
 
 ---
 
-## 📖 Table of Contents
+## ✨ Features
 
-- [📌 About](#-about)
-- [✨ Features](#-features)
-- [🖥️ Platform Support](#️-platform-support)
-- [📦 Requirements](#-requirements)
-- [⚙️ Installation](#️-installation)
-- [🚀 Quick Start](#-quick-start)
-- [📖 Usage Guide](#-usage-guide)
-- [🔧 Configuration Reference](#-configuration-reference)
-- [⌨️ Hotkeys](#️-hotkeys)
-- [🏗️ Architecture](#️-architecture)
-- [⚠️ Known Limitations](#️-known-limitations)
-- [🩺 Troubleshooting](#-troubleshooting)
-- [🤝 Contributing](#-contributing)
-- [📄 License](#-license)
+### ● Records every move and click, with its timing
 
----
+<p align="center"><img src="docs/record.svg" alt="A recording is a JSON file: recordings/loot3.json holds 1328 events over 130.4 seconds; each action has a type, the time in seconds and the screen x and y, and clicks also have the button and whether it was pressed or released" width="100%"></p>
 
-## 📌 About
+### ⟳ Shuffle Replay: never the same run twice
 
-**AutoPilot** is a desktop automation tool built for Windows that captures every mouse click, movement, scroll, and keypress — then replays them with exact timing. Whether you want to automate repetitive browser tasks, grind in a game, or test a desktop application, AutoPilot handles it all with a clean, professional CLI interface.
+<p align="center"><img src="docs/shuffle.svg" alt="Shuffle Replay: each loop picks a random recording from the pool, every gap between actions gets plus or minus 5 percent timing jitter, and the pause between loops is 10 seconds times a random 0.7 to 1.3" width="100%"></p>
 
 ### 🎯 Why AutoPilot?
 
@@ -99,9 +75,7 @@
   </tr>
 </table>
 
----
-
-## ✨ Features
+### 🧰 Everything it does
 
 <table>
   <tr>
@@ -156,7 +130,27 @@
 
 ---
 
-## 🖥️ Platform Support
+## 📲 Setup
+
+- **OS**: Windows 10 / 11 (64-bit)
+- **Python**: 3.10 or higher
+
+| Package | Version | Purpose |
+|---|---|---|
+| `pyautogui` | ≥ 0.9.54 | Mouse/keyboard replay automation |
+| `pynput` | ≥ 1.7.6 | Low-level input capture (recording) |
+| `opencv-python` | ≥ 4.8.0 | Template matching & screenshot processing |
+| `numpy` | ≥ 1.24.0 | Array operations for OpenCV |
+
+```bash
+git clone https://github.com/atanucsejgec/Automation_Bot.git
+cd Automation_Bot
+pip install -r requirements.txt
+```
+
+> **💡 Note:** On the first run with sound on, AutoPilot makes its voice cues ("Recording started", "Loop started"…) as WAV files with Windows text-to-speech. This takes a few seconds, once.
+
+### 🖥️ Platform Support
 
 > ⚠️ **AutoPilot is currently Windows-only.**
 
@@ -171,7 +165,7 @@
 | Template Matching (OpenCV) | ✅ | ✅ | ✅ |
 | Screenshot Capture | ✅ | ✅ | ✅ |
 
-### 🔍 Why Windows-Only?
+#### 🔍 Why Windows-Only?
 
 The tool relies heavily on Windows-specific APIs:
 
@@ -193,46 +187,13 @@ The tool relies heavily on Windows-specific APIs:
 
 ---
 
-## 📦 Requirements
+## 🛠️ Build / Run
 
-- **OS**: Windows 10 / 11 (64-bit)
-- **Python**: 3.10 or higher
-
-| Package | Version | Purpose |
-|---|---|---|
-| `pyautogui` | ≥ 0.9.54 | Mouse/keyboard replay automation |
-| `pynput` | ≥ 1.7.6 | Low-level input capture (recording) |
-| `opencv-python` | ≥ 4.8.0 | Template matching & screenshot processing |
-| `numpy` | ≥ 1.24.0 | Array operations for OpenCV |
-
----
-
-## ⚙️ Installation
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/atanucsejgec/Automation_Bot.git
-cd Automation_Bot
-```
-
-**2. Install Python dependencies**
-
-```bash
-pip install -r requirements.txt
-```
-
-**3. Run the application**
+There is nothing to build:
 
 ```bash
 python main.py
 ```
-
-> **💡 Note:** On first run with sound enabled, AutoPilot will generate WAV audio files using Windows text-to-speech. This is a one-time setup that takes a few seconds.
-
----
-
-## 🚀 Quick Start
 
 ```
 1. Run:       python main.py
@@ -247,161 +208,36 @@ python main.py
 
 ---
 
-## 📖 Usage Guide
+## 🏗️ Tech Stack
 
-### 1. 🔴 Recording
+<div align="center">
 
-```
-Select [1] from the main menu
-```
+[![My Skills](https://skillicons.dev/icons?i=python,windows,opencv&theme=dark)](https://skillicons.dev)
 
-1. Enter a name for your recording (or press Enter for an auto-generated timestamp name)
-2. A **10-second countdown** begins — switch to your target application
-3. A sound plays: **"Recording started"**
-4. Perform your actions — every mouse click, movement, scroll, and keypress is captured
-5. Press **F7** to stop — a sound plays: **"Recording stopped"**
-6. The recording is saved as a JSON file in the `recordings/` directory
+</div>
 
-**What gets recorded:**
-
-| Action | Captured Data |
-|---|---|
-| Mouse click | Position (x, y), button (left/right/middle), press/release |
-| Mouse move | Position (x, y), throttled to ~50ms intervals |
-| Mouse scroll | Position (x, y), scroll direction and amount (raw WHEEL_DELTA) |
-| Key press | Key name or VK code, press/release events separately |
-| Modifier keys | Ctrl, Shift, Alt, Win — as individual key_down/key_up events |
-| Key combos | Ctrl+A, Ctrl+C, etc. — recorded as modifier down → key down → key up → modifier up |
-
-> **📱 Touchpad Users:** Since laptop touchpad two-finger scrolling bypasses Windows hooks, use:
-> - **Ctrl + ↑** — Insert scroll up (3 notches) at cursor position
-> - **Ctrl + ↓** — Insert scroll down (3 notches) at cursor position
+<table>
+  <tr>
+    <td><b>pyautogui</b></td>
+    <td><b>Role:</b> Replay engine — sends mouse/keyboard input to the OS<br/><b>Why:</b> Cross-platform API for simulating user input; handles coordinate translation, click types, and key names<br/><b>Limitation:</b> <code>scroll()</code> function normalizes deltas (lossy) — bypassed with Win32 <code>mouse_event()</code> for precision</td>
+  </tr>
+  <tr>
+    <td><b>pynput</b></td>
+    <td><b>Role:</b> Recording engine — captures real-time mouse/keyboard input<br/><b>Why:</b> Provides low-level OS hooks (<code>WH_MOUSE_LL</code>, <code>WH_KEYBOARD_LL</code>) that capture input globally, regardless of focused application<br/><b>Limitation:</b> Cannot capture Windows precision touchpad two-finger scroll</td>
+  </tr>
+  <tr>
+    <td><b>opencv-python</b></td>
+    <td><b>Role:</b> Template matching for UI element detection<br/><b>Why:</b> <code>matchTemplate()</code> is fast, accurate, and doesn't require training data — just a screenshot of the target element<br/><b>Note:</b> Used by <code>image_matcher.py</code> — not required for basic record/replay</td>
+  </tr>
+  <tr>
+    <td><b>numpy</b></td>
+    <td><b>Role:</b> Array operations for OpenCV image processing<br/><b>Why:</b> Required dependency of opencv-python; used for screenshot → array conversion</td>
+  </tr>
+</table>
 
 ---
 
-### 2. ▶️ Replay
-
-```
-Select [2] from the main menu
-```
-
-**Standard Replay:**
-- Pick one recording, set loop count and playback speed
-- Each loop replays the exact same sequence with precise timing
-
-**Shuffle Replay:**
-- Select multiple recordings (comma-separated: `1,3,5`)
-- Each loop randomly picks one recording from the pool
-- Adds ±5% timing jitter to each action for variation
-- Delay between loops is randomized ±30% around the configured value
-
----
-
-### 3. 📂 Managing Recordings
-
-```
-Select [3] from the main menu
-```
-
-View all saved recordings with full metadata:
-
-| Metadata | Description |
-|---|---|
-| Number of actions | Total captured events |
-| Duration | Total recording length in seconds |
-| File size | Size of the JSON file on disk |
-| Recording date/time | Timestamp of when it was recorded |
-
-You can also **delete** recordings from this menu.
-
----
-
-### 4. 📸 Screenshot Capture
-
-```
-Select [4] from the main menu
-```
-
-Captures a full screenshot and saves it to the `templates/` directory. Useful for:
-- Creating template images for the `ImageMatcher`
-- Visual documentation of your workflow
-
----
-
-### 5. ⚙️ Settings
-
-```
-Select [5] from the main menu
-```
-
-Interactively edit any configuration setting. Changes are saved to `config.json` immediately.
-
----
-
-## 🔧 Configuration Reference
-
-All settings are stored in `config.json`:
-
-```json
-{
-    "loop_count": 5,
-    "delay_between_loops": 10.0,
-    "playback_speed": 1.0,
-    "recording_hotkey_stop": "F7",
-    "abort_hotkey": "F8",
-    "recordings_dir": "recordings",
-    "click_delay_offset": 0.0,
-    "mouse_move_duration": 0.1,
-    "countdown_seconds": 10,
-    "sound_enabled": true,
-    "scroll_shortcut_amount": 3,
-    "confidence_threshold": 0.8
-}
-```
-
-| Setting | Type | Default | Description |
-|---|---|---|---|
-| `loop_count` | int | `5` | Default number of replay loops |
-| `delay_between_loops` | float | `10.0` | Seconds to wait between loops |
-| `playback_speed` | float | `1.0` | Replay speed multiplier (2.0 = double speed) |
-| `recording_hotkey_stop` | string | `"F7"` | Key to stop recording |
-| `abort_hotkey` | string | `"F8"` | Key to abort replay |
-| `recordings_dir` | string | `"recordings"` | Directory for saved recordings |
-| `click_delay_offset` | float | `0.0` | Additional delay added to each click (seconds) |
-| `mouse_move_duration` | float | `0.1` | Duration of mouse movement animations (seconds) |
-| `countdown_seconds` | int | `10` | Countdown before recording/replay starts |
-| `sound_enabled` | bool | `true` | Enable/disable text-to-speech announcements |
-| `scroll_shortcut_amount` | int | `3` | Number of scroll notches per Ctrl+Up/Down press |
-| `confidence_threshold` | float | `0.8` | Template matching confidence (0.0–1.0) |
-
----
-
-## ⌨️ Hotkeys
-
-| Hotkey | Context | Action |
-|---|---|---|
-| **F7** | During recording | Stop recording |
-| **F8** | During replay | Emergency abort — stops replay immediately |
-| **Ctrl + ↑** | During recording | Insert scroll-up event (touchpad workaround) |
-| **Ctrl + ↓** | During recording | Insert scroll-down event (touchpad workaround) |
-
----
-
-## 🏗️ Architecture
-
-```
-Automation_Bot/
-├── 📄 main.py              # CLI entry point — interactive menu system
-├── 📄 recorder.py          # Action recording — captures mouse & keyboard input
-├── 📄 player.py            # Action replay — executes recorded sequences
-├── 📄 image_matcher.py     # Template matching — finds UI elements on screen
-├── 📄 sounds.py            # Audio announcements — TTS generation & playback
-├── 📄 config.json          # User configuration
-├── 📄 requirements.txt     # Python dependencies
-├── 📂 recordings/          # Saved recording JSON files
-├── 📂 templates/           # Screenshot templates for image matching
-└── 📂 sounds_cache/        # Generated TTS WAV files (auto-created)
-```
+## 🗺️ Architecture
 
 ### 🔄 Application Flow
 
@@ -601,7 +437,164 @@ Uses OpenCV `matchTemplate()` to find UI elements on screen:
 
 ---
 
-## ⚠️ Known Limitations
+## 📁 Project Structure
+
+```
+Automation_Bot/
+├── 📂 docs/                # README pictures (animated SVG)
+├── 📄 main.py              # CLI entry point — interactive menu system
+├── 📄 recorder.py          # Action recording — captures mouse & keyboard input
+├── 📄 player.py            # Action replay — executes recorded sequences
+├── 📄 image_matcher.py     # Template matching — finds UI elements on screen
+├── 📄 sounds.py            # Audio announcements — TTS generation & playback
+├── 📄 config.json          # User configuration
+├── 📄 requirements.txt     # Python dependencies
+├── 📂 recordings/          # Saved recording JSON files
+├── 📂 templates/           # Screenshot templates for image matching
+└── 📂 sounds_cache/        # Generated TTS WAV files (auto-created)
+```
+
+---
+
+## 🚀 How to Use
+
+### 1. 🔴 Recording
+
+```
+Select [1] from the main menu
+```
+
+1. Enter a name for your recording (or press Enter for an auto-generated timestamp name)
+2. A **10-second countdown** begins — switch to your target application
+3. A sound plays: **"Recording started"**
+4. Perform your actions — every mouse click, movement, scroll, and keypress is captured
+5. Press **F7** to stop — a sound plays: **"Recording stopped"**
+6. The recording is saved as a JSON file in the `recordings/` directory
+
+**What gets recorded:**
+
+| Action | Captured Data |
+|---|---|
+| Mouse click | Position (x, y), button (left/right/middle), press/release |
+| Mouse move | Position (x, y), throttled to ~50ms intervals |
+| Mouse scroll | Position (x, y), scroll direction and amount (raw WHEEL_DELTA) |
+| Key press | Key name or VK code, press/release events separately |
+| Modifier keys | Ctrl, Shift, Alt, Win — as individual key_down/key_up events |
+| Key combos | Ctrl+A, Ctrl+C, etc. — recorded as modifier down → key down → key up → modifier up |
+
+> **📱 Touchpad Users:** Since laptop touchpad two-finger scrolling bypasses Windows hooks, use:
+> - **Ctrl + ↑** — Insert scroll up (3 notches) at cursor position
+> - **Ctrl + ↓** — Insert scroll down (3 notches) at cursor position
+
+---
+
+### 2. ▶️ Replay
+
+```
+Select [2] from the main menu
+```
+
+**Standard Replay:**
+- Pick one recording, set loop count and playback speed
+- Each loop replays the exact same sequence with precise timing
+
+**Shuffle Replay:**
+- Select multiple recordings (comma-separated: `1,3,5`)
+- Each loop randomly picks one recording from the pool
+- Adds ±5% timing jitter to each action for variation
+- Delay between loops is randomized ±30% around the configured value
+
+---
+
+### 3. 📂 Managing Recordings
+
+```
+Select [3] from the main menu
+```
+
+View all saved recordings with full metadata:
+
+| Metadata | Description |
+|---|---|
+| Number of actions | Total captured events |
+| Duration | Total recording length in seconds |
+| File size | Size of the JSON file on disk |
+| Recording date/time | Timestamp of when it was recorded |
+
+You can also **delete** recordings from this menu.
+
+---
+
+### 4. 📸 Screenshot Capture
+
+```
+Select [4] from the main menu
+```
+
+Captures a full screenshot and saves it to the `templates/` directory. Useful for:
+- Creating template images for the `ImageMatcher`
+- Visual documentation of your workflow
+
+---
+
+### 5. ⚙️ Settings
+
+```
+Select [5] from the main menu
+```
+
+Interactively edit any configuration setting. Changes are saved to `config.json` immediately.
+
+### 🔧 Configuration Reference
+
+All settings are stored in `config.json`:
+
+```json
+{
+    "loop_count": 5,
+    "delay_between_loops": 10.0,
+    "playback_speed": 1.0,
+    "recording_hotkey_stop": "F7",
+    "abort_hotkey": "F8",
+    "recordings_dir": "recordings",
+    "click_delay_offset": 0.0,
+    "mouse_move_duration": 0.1,
+    "countdown_seconds": 10,
+    "sound_enabled": true,
+    "scroll_shortcut_amount": 3,
+    "confidence_threshold": 0.8
+}
+```
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| `loop_count` | int | `5` | Default number of replay loops |
+| `delay_between_loops` | float | `10.0` | Seconds to wait between loops |
+| `playback_speed` | float | `1.0` | Replay speed multiplier (2.0 = double speed) |
+| `recording_hotkey_stop` | string | `"F7"` | Key to stop recording |
+| `abort_hotkey` | string | `"F8"` | Key to abort replay |
+| `recordings_dir` | string | `"recordings"` | Directory for saved recordings |
+| `click_delay_offset` | float | `0.0` | Additional delay added to each click (seconds) |
+| `mouse_move_duration` | float | `0.1` | Duration of mouse movement animations (seconds) |
+| `countdown_seconds` | int | `10` | Countdown before recording/replay starts |
+| `sound_enabled` | bool | `true` | Enable/disable text-to-speech announcements |
+| `scroll_shortcut_amount` | int | `3` | Number of scroll notches per Ctrl+Up/Down press |
+| `confidence_threshold` | float | `0.8` | Template matching confidence (0.0–1.0) |
+
+### ⌨️ Hotkeys
+
+| Hotkey | Context | Action |
+|---|---|---|
+| **F7** | During recording | Stop recording |
+| **F8** | During replay | Emergency abort — stops replay immediately |
+| **Ctrl + ↑** | During recording | Insert scroll-up event (touchpad workaround) |
+| **Ctrl + ↓** | During recording | Insert scroll-down event (touchpad workaround) |
+
+---
+
+## ❓ FAQ
+
+### ⚠️ Known Limitations
 
 | Limitation | Details | Workaround |
 |---|---|---|
@@ -613,9 +606,7 @@ Uses OpenCV `matchTemplate()` to find UI elements on screen:
 | **DPI scaling** | Different DPI settings between recording and replay may cause coordinate mismatch | Use the same DPI scaling for both |
 | **pyautogui failsafe** | Moving mouse to screen corner (0,0) triggers pyautogui's failsafe exception | Intentional safety feature — keeps you in control |
 
----
-
-## 🩺 Troubleshooting
+### 🩺 Troubleshooting
 
 <details>
 <summary><b>❓ "No matching window found"</b></summary>
@@ -663,30 +654,7 @@ The recorder captures modifier keys as separate key_down/key_up events. The play
 
 ---
 
-## 🔬 Dependencies Deep Dive
-
-<table>
-  <tr>
-    <td><b>pyautogui</b></td>
-    <td><b>Role:</b> Replay engine — sends mouse/keyboard input to the OS<br/><b>Why:</b> Cross-platform API for simulating user input; handles coordinate translation, click types, and key names<br/><b>Limitation:</b> <code>scroll()</code> function normalizes deltas (lossy) — bypassed with Win32 <code>mouse_event()</code> for precision</td>
-  </tr>
-  <tr>
-    <td><b>pynput</b></td>
-    <td><b>Role:</b> Recording engine — captures real-time mouse/keyboard input<br/><b>Why:</b> Provides low-level OS hooks (<code>WH_MOUSE_LL</code>, <code>WH_KEYBOARD_LL</code>) that capture input globally, regardless of focused application<br/><b>Limitation:</b> Cannot capture Windows precision touchpad two-finger scroll</td>
-  </tr>
-  <tr>
-    <td><b>opencv-python</b></td>
-    <td><b>Role:</b> Template matching for UI element detection<br/><b>Why:</b> <code>matchTemplate()</code> is fast, accurate, and doesn't require training data — just a screenshot of the target element<br/><b>Note:</b> Used by <code>image_matcher.py</code> — not required for basic record/replay</td>
-  </tr>
-  <tr>
-    <td><b>numpy</b></td>
-    <td><b>Role:</b> Array operations for OpenCV image processing<br/><b>Why:</b> Required dependency of opencv-python; used for screenshot → array conversion</td>
-  </tr>
-</table>
-
----
-
-## 🗺️ Roadmap
+## 📌 Roadmap
 
 | Status | Feature |
 |---|---|
@@ -755,6 +723,30 @@ gitGraph
 
 ---
 
+## 👨‍💻 Developer
+
+<div align="center">
+
+**Atanu Biswas**
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/atanucsejgec)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/atanu-biswas-58aa0b28b/)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/atanubiswas7450/)
+
+</div>
+
+---
+
+## 👥 Contributors
+
+<div align="center">
+
+[![Contributors](https://contrib.rocks/image?repo=atanucsejgec/Automation_Bot)](https://github.com/atanucsejgec/Automation_Bot/graphs/contributors)
+
+</div>
+
+---
+
 ## 📄 License
 
 This project is provided **as-is** for personal and educational use.
@@ -771,10 +763,23 @@ from the project owner.
 
 <div align="center">
 
-### ⭐ If AutoPilot saves you time, please consider giving it a star! ⭐
+---
 
-[![GitHub stars](https://img.shields.io/github/stars/atanucsejgec/Automation_Bot?style=social)](https://github.com/atanucsejgec/Automation_Bot/stargazers)
+## 🙏 Acknowledgements
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=120&section=footer"/>
+* [pynput](https://pynput.readthedocs.io/), [pyautogui](https://pyautogui.readthedocs.io/), [OpenCV](https://opencv.org/), [NumPy](https://numpy.org/)
+* Windows `System.Speech`, for the voice cues
+
+---
+
+<div align="center">
+
+⭐ If AutoPilot saves you time, please star the repository! ⭐
+
+[🚀 Get Started](#-setup) • [📖 How to Use](#-how-to-use)
 
 </div>
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:F85149,100:58A6FF&height=120&section=footer&animation=fadeIn" width="100%"/>
+</p>
